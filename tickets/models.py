@@ -19,7 +19,7 @@ class Ticket:
     status: str
 
     def __post_init__(self) -> None:
-        if type(self.id) is not int or self.id < 1:
+        if type(self.id) is not int or not 1 <= self.id <= 2**63 - 1:
             raise ValueError("id must be a positive whole number")
         for field in ("customer_name", "customer_email", "subject"):
             value = getattr(self, field)
