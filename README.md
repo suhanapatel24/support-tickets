@@ -1,6 +1,6 @@
 # Support Tickets: CLI and API
 
-A personal learning project (Weeks 1-2 of an AI engineering study plan) for a small support
+A personal learning project (Weeks 1-3 of an AI engineering study plan) for a small support
 team that wants to count tickets from a file, then manage them through an API.
 All data is synthetic.
 
@@ -67,6 +67,11 @@ curl -X POST localhost:8000/tickets -H 'Content-Type: application/json' \
   -d '{"customer_name":"Eli","customer_email":"eli@example.com","subject":"Demo"}'
 ```
 
+## Message triage (Week 3)
+
+A local language model labels free-text messages. Method and measured results:
+[triage/README.md](triage/README.md).
+
 ## Tests
 
 ```bash
@@ -90,6 +95,7 @@ rule, the customer join and data surviving an app restart. Each test uses a temp
 - SQLite allows one writer at a time; this is not built for load.
 - No schema migrations. Latency and load were not measured.
 - No recorded demo yet.
+- Triage is not connected to the API.
 
 ## Sources
 

@@ -1,0 +1,8 @@
+[
+  {"id": "d1", "ambiguous": false, "message": "I was billed twice for May. Please send the extra money back.", "expected": {"category": "billing", "urgency": "high", "requested_action": "refund"}},
+  {"id": "d2", "ambiguous": false, "message": "No rush, but could you add a dark mode?", "expected": {"category": "other", "urgency": "low", "requested_action": "answer_question"}},
+  {"id": "d3", "ambiguous": false, "message": "I can't sign in and I have a demo in an hour. Reset my password!", "expected": {"category": "account", "urgency": "high", "requested_action": "reset_access"}},
+  {"id": "d4", "ambiguous": false, "message": "The export button does nothing, though I can still copy the data by hand. Please fix it.", "expected": {"category": "bug", "urgency": "medium", "requested_action": "fix_problem"}},
+  {"id": "d5", "ambiguous": true, "message": "It's not working.", "expected": {"category": "unknown", "urgency": "not_stated", "requested_action": "not_stated"}},
+  {"id": "d6", "ambiguous": false, "message": "When will my parcel arrive? Just curious, I'm not in a hurry.", "expected": {"category": "shipping", "urgency": "low", "requested_action": "track_order"}}
+]
