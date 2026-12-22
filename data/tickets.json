@@ -1,0 +1,7 @@
+[
+  {"id": 1, "customer": {"name": "Ana Silva", "email": "ana@example.com"}, "subject": "Charged twice this month", "category": "billing", "priority": "high", "status": "open"},
+  {"id": 2, "customer": {"name": "Ben Ode", "email": "ben@example.com"}, "subject": "Cannot reset password", "category": "account", "priority": "medium", "status": "open"},
+  {"id": 3, "customer": {"name": "Ana Silva", "email": "ana@example.com"}, "subject": "Where is my order?", "category": "shipping", "priority": "low", "status": "closed"},
+  {"id": 4, "customer": {"name": "Chen Wu", "email": "chen@example.com"}, "subject": "App crashes on upload", "category": "bug", "priority": "high", "status": "open"},
+  {"id": 5, "customer": {"name": "Dee Rao", "email": "dee@example.com"}, "subject": "Refund still pending", "category": "billing", "priority": "medium", "status": "pending"}
+]
