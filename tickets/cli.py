@@ -1,7 +1,8 @@
 """Usage: python -m tickets.cli data/tickets.json"""
 import argparse
+import sys
 
-from .loader import load_tickets
+from .loader import TicketFileError, load_tickets
 from .summary import summarize
 
 
@@ -17,7 +18,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Summarize support tickets.")
     parser.add_argument("path", help="JSON file of tickets")
     args = parser.parse_args(argv)
-    print(format_summary(summarize(load_tickets(args.path))))
+    try:
+        tickets = load_tickets(args.path)
+    except TicketFileError as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 1
+    print(format_summary(summarize(tickets)))
     return 0
 
 
