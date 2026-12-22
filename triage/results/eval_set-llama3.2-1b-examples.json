@@ -1,0 +1,479 @@
+{
+  "model": "llama3.2:1b+examples",
+  "cases": 20,
+  "schema_valid": 20,
+  "correct": {
+    "category": 11,
+    "urgency": 6,
+    "requested_action": 11
+  },
+  "all_fields_correct": 3,
+  "ambiguous_cases": 6,
+  "ambiguous_all_correct": 0,
+  "median_seconds": 0.41,
+  "max_seconds": 0.609,
+  "prompt_tokens": 8717,
+  "output_tokens": 459,
+  "rows": [
+    {
+      "id": "e1",
+      "ambiguous": false,
+      "valid": true,
+      "expected": {
+        "category": "billing",
+        "urgency": "high",
+        "requested_action": "refund"
+      },
+      "got": {
+        "category": "billing",
+        "urgency": "high",
+        "requested_action": "refund"
+      },
+      "correct": {
+        "category": true,
+        "urgency": true,
+        "requested_action": true
+      },
+      "seconds": 0.407,
+      "prompt_tokens": 439,
+      "output_tokens": 21
+    },
+    {
+      "id": "e2",
+      "ambiguous": false,
+      "valid": true,
+      "expected": {
+        "category": "account",
+        "urgency": "high",
+        "requested_action": "reset_access"
+      },
+      "got": {
+        "category": "other",
+        "urgency": "high",
+        "requested_action": "cancel"
+      },
+      "correct": {
+        "category": false,
+        "urgency": true,
+        "requested_action": false
+      },
+      "seconds": 0.419,
+      "prompt_tokens": 443,
+      "output_tokens": 21
+    },
+    {
+      "id": "e3",
+      "ambiguous": false,
+      "valid": true,
+      "expected": {
+        "category": "shipping",
+        "urgency": "medium",
+        "requested_action": "track_order"
+      },
+      "got": {
+        "category": "shipping",
+        "urgency": "medium",
+        "requested_action": "track_order"
+      },
+      "correct": {
+        "category": true,
+        "urgency": true,
+        "requested_action": true
+      },
+      "seconds": 0.398,
+      "prompt_tokens": 437,
+      "output_tokens": 22
+    },
+    {
+      "id": "e4",
+      "ambiguous": false,
+      "valid": true,
+      "expected": {
+        "category": "bug",
+        "urgency": "high",
+        "requested_action": "fix_problem"
+      },
+      "got": {
+        "category": "bug",
+        "urgency": "high",
+        "requested_action": "fix_problem"
+      },
+      "correct": {
+        "category": true,
+        "urgency": true,
+        "requested_action": true
+      },
+      "seconds": 0.383,
+      "prompt_tokens": 446,
+      "output_tokens": 22
+    },
+    {
+      "id": "e5",
+      "ambiguous": false,
+      "valid": true,
+      "expected": {
+        "category": "billing",
+        "urgency": "low",
+        "requested_action": "answer_question"
+      },
+      "got": {
+        "category": "other",
+        "urgency": "not_stated",
+        "requested_action": "not_stated"
+      },
+      "correct": {
+        "category": false,
+        "urgency": false,
+        "requested_action": false
+      },
+      "seconds": 0.455,
+      "prompt_tokens": 437,
+      "output_tokens": 25
+    },
+    {
+      "id": "e6",
+      "ambiguous": false,
+      "valid": true,
+      "expected": {
+        "category": "account",
+        "urgency": "low",
+        "requested_action": "change_details"
+      },
+      "got": {
+        "category": "other",
+        "urgency": "not_stated",
+        "requested_action": "change_details"
+      },
+      "correct": {
+        "category": false,
+        "urgency": false,
+        "requested_action": true
+      },
+      "seconds": 0.415,
+      "prompt_tokens": 438,
+      "output_tokens": 24
+    },
+    {
+      "id": "e7",
+      "ambiguous": false,
+      "valid": true,
+      "expected": {
+        "category": "billing",
+        "urgency": "high",
+        "requested_action": "cancel"
+      },
+      "got": {
+        "category": "billing",
+        "urgency": "medium",
+        "requested_action": "cancel"
+      },
+      "correct": {
+        "category": true,
+        "urgency": false,
+        "requested_action": true
+      },
+      "seconds": 0.35,
+      "prompt_tokens": 431,
+      "output_tokens": 21
+    },
+    {
+      "id": "e8",
+      "ambiguous": false,
+      "valid": true,
+      "expected": {
+        "category": "bug",
+        "urgency": "medium",
+        "requested_action": "fix_problem"
+      },
+      "got": {
+        "category": "other",
+        "urgency": "low",
+        "requested_action": "not_stated"
+      },
+      "correct": {
+        "category": false,
+        "urgency": false,
+        "requested_action": false
+      },
+      "seconds": 0.402,
+      "prompt_tokens": 443,
+      "output_tokens": 23
+    },
+    {
+      "id": "e9",
+      "ambiguous": false,
+      "valid": true,
+      "expected": {
+        "category": "other",
+        "urgency": "low",
+        "requested_action": "answer_question"
+      },
+      "got": {
+        "category": "other",
+        "urgency": "not_stated",
+        "requested_action": "not_stated"
+      },
+      "correct": {
+        "category": true,
+        "urgency": false,
+        "requested_action": false
+      },
+      "seconds": 0.446,
+      "prompt_tokens": 433,
+      "output_tokens": 25
+    },
+    {
+      "id": "e10",
+      "ambiguous": false,
+      "valid": true,
+      "expected": {
+        "category": "shipping",
+        "urgency": "medium",
+        "requested_action": "refund"
+      },
+      "got": {
+        "category": "shipping",
+        "urgency": "low",
+        "requested_action": "refund"
+      },
+      "correct": {
+        "category": true,
+        "urgency": false,
+        "requested_action": true
+      },
+      "seconds": 0.609,
+      "prompt_tokens": 440,
+      "output_tokens": 21
+    },
+    {
+      "id": "e11",
+      "ambiguous": false,
+      "valid": true,
+      "expected": {
+        "category": "account",
+        "urgency": "high",
+        "requested_action": "reset_access"
+      },
+      "got": {
+        "category": "account",
+        "urgency": "low",
+        "requested_action": "reset_access"
+      },
+      "correct": {
+        "category": true,
+        "urgency": false,
+        "requested_action": true
+      },
+      "seconds": 0.399,
+      "prompt_tokens": 434,
+      "output_tokens": 22
+    },
+    {
+      "id": "e12",
+      "ambiguous": false,
+      "valid": true,
+      "expected": {
+        "category": "shipping",
+        "urgency": "high",
+        "requested_action": "change_details"
+      },
+      "got": {
+        "category": "shipping",
+        "urgency": "medium",
+        "requested_action": "track_order"
+      },
+      "correct": {
+        "category": true,
+        "urgency": false,
+        "requested_action": false
+      },
+      "seconds": 0.446,
+      "prompt_tokens": 438,
+      "output_tokens": 22
+    },
+    {
+      "id": "e13",
+      "ambiguous": false,
+      "valid": true,
+      "expected": {
+        "category": "billing",
+        "urgency": "low",
+        "requested_action": "answer_question"
+      },
+      "got": {
+        "category": "billing",
+        "urgency": "not_stated",
+        "requested_action": "track_order"
+      },
+      "correct": {
+        "category": true,
+        "urgency": false,
+        "requested_action": false
+      },
+      "seconds": 0.434,
+      "prompt_tokens": 436,
+      "output_tokens": 24
+    },
+    {
+      "id": "e14",
+      "ambiguous": false,
+      "valid": true,
+      "expected": {
+        "category": "other",
+        "urgency": "low",
+        "requested_action": "answer_question"
+      },
+      "got": {
+        "category": "other",
+        "urgency": "not_stated",
+        "requested_action": "not_stated"
+      },
+      "correct": {
+        "category": true,
+        "urgency": false,
+        "requested_action": false
+      },
+      "seconds": 0.444,
+      "prompt_tokens": 430,
+      "output_tokens": 25
+    },
+    {
+      "id": "e15",
+      "ambiguous": true,
+      "valid": true,
+      "expected": {
+        "category": "bug",
+        "urgency": "medium",
+        "requested_action": "not_stated"
+      },
+      "got": {
+        "category": "other",
+        "urgency": "not_stated",
+        "requested_action": "not_stated"
+      },
+      "correct": {
+        "category": false,
+        "urgency": false,
+        "requested_action": true
+      },
+      "seconds": 0.437,
+      "prompt_tokens": 437,
+      "output_tokens": 25
+    },
+    {
+      "id": "e16",
+      "ambiguous": true,
+      "valid": true,
+      "expected": {
+        "category": "unknown",
+        "urgency": "not_stated",
+        "requested_action": "not_stated"
+      },
+      "got": {
+        "category": "other",
+        "urgency": "low",
+        "requested_action": "answer_question"
+      },
+      "correct": {
+        "category": false,
+        "urgency": false,
+        "requested_action": false
+      },
+      "seconds": 0.351,
+      "prompt_tokens": 424,
+      "output_tokens": 22
+    },
+    {
+      "id": "e17",
+      "ambiguous": true,
+      "valid": true,
+      "expected": {
+        "category": "unknown",
+        "urgency": "not_stated",
+        "requested_action": "not_stated"
+      },
+      "got": {
+        "category": "other",
+        "urgency": "medium",
+        "requested_action": "not_stated"
+      },
+      "correct": {
+        "category": false,
+        "urgency": false,
+        "requested_action": true
+      },
+      "seconds": 0.357,
+      "prompt_tokens": 432,
+      "output_tokens": 23
+    },
+    {
+      "id": "e18",
+      "ambiguous": true,
+      "valid": true,
+      "expected": {
+        "category": "billing",
+        "urgency": "not_stated",
+        "requested_action": "not_stated"
+      },
+      "got": {
+        "category": "other",
+        "urgency": "not_stated",
+        "requested_action": "not_stated"
+      },
+      "correct": {
+        "category": false,
+        "urgency": true,
+        "requested_action": true
+      },
+      "seconds": 0.387,
+      "prompt_tokens": 430,
+      "output_tokens": 25
+    },
+    {
+      "id": "e19",
+      "ambiguous": true,
+      "valid": true,
+      "expected": {
+        "category": "unknown",
+        "urgency": "not_stated",
+        "requested_action": "not_stated"
+      },
+      "got": {
+        "category": "other",
+        "urgency": "not_stated",
+        "requested_action": "not_stated"
+      },
+      "correct": {
+        "category": false,
+        "urgency": true,
+        "requested_action": true
+      },
+      "seconds": 0.414,
+      "prompt_tokens": 426,
+      "output_tokens": 25
+    },
+    {
+      "id": "e20",
+      "ambiguous": true,
+      "valid": true,
+      "expected": {
+        "category": "other",
+        "urgency": "low",
+        "requested_action": "answer_question"
+      },
+      "got": {
+        "category": "other",
+        "urgency": "high",
+        "requested_action": "refund"
+      },
+      "correct": {
+        "category": true,
+        "urgency": false,
+        "requested_action": false
+      },
+      "seconds": 0.361,
+      "prompt_tokens": 443,
+      "output_tokens": 21
+    }
+  ]
+}

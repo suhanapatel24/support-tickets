@@ -4,8 +4,8 @@ import pytest
 from pydantic import ValidationError
 
 from triage.evaluate import score
-from triage.extract import extract
-from triage.schema import Extraction
+from triage.extract import build_messages, extract
+from triage.schema import EXAMPLES, Extraction
 
 GOOD = {"category": "billing", "urgency": "high", "requested_action": "refund"}
 
@@ -46,3 +46,14 @@ def test_eval_set_is_well_formed():
     assert len(cases) == 20 and sum(c["ambiguous"] for c in cases) >= 5
     for case in cases:
         Extraction(**case["expected"])
+
+
+def test_examples_are_valid_and_kept_out_of_the_test_sets():
+    texts = {text for text, _ in EXAMPLES}
+    for name in ("dev_set", "eval_set"):
+        cases = json.loads(open(f"triage/{name}.json", encoding="utf-8").read())
+        assert not texts & {c["message"] for c in cases}
+    for _, labels in EXAMPLES:
+        Extraction(**labels)
+    assert len(build_messages("x", True)) == 2 + 2 * len(EXAMPLES)
+    assert len(build_messages("x", False)) == 2

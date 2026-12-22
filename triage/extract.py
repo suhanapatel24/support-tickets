@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 from pydantic import ValidationError
 
-from .schema import SYSTEM_PROMPT, Extraction
+from .schema import EXAMPLES, SYSTEM_PROMPT, Extraction
 
 
 @dataclass
@@ -19,14 +19,23 @@ class Result:
     output_tokens: int
 
 
-def ollama_chat(model: str, message: str) -> dict:
+def build_messages(message: str, with_examples: bool) -> list[dict]:
+    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    for text, labels in EXAMPLES if with_examples else []:
+        messages += [{"role": "user", "content": text},
+                     {"role": "assistant", "content": json.dumps(labels)}]
+    return messages + [{"role": "user", "content": message}]
+
+
+def ollama_chat(config: str, message: str) -> dict:
+    """A config is a model name, optionally followed by "+examples"."""
+    model, _, variant = config.partition("+")
+    if variant not in ("", "examples"):
+        raise ValueError(f"Unknown variant: {variant}")
     host = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
     body = {
         "model": model,
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": message},
-        ],
+        "messages": build_messages(message, variant == "examples"),
         "format": Extraction.model_json_schema(),
         "stream": False,
         "options": {"temperature": 0, "seed": 1},
