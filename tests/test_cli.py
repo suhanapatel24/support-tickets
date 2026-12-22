@@ -49,6 +49,7 @@ def test_malformed_json(tmp_path, capsys):
         ([{k: v for k, v in GOOD.items() if k != "subject"}], "missing field 'subject'"),
         ([{**GOOD, "status": "lost"}], "status must be one of"),
         ([{**GOOD, "id": True}], "positive whole number"),
+        ([{**GOOD, "id": 2**70}], "positive whole number"),
         (["just text"], "wrong data type"),
         ([GOOD, GOOD], "duplicate id 1"),
     ],
