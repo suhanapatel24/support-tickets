@@ -100,5 +100,4 @@ rule, the customer join and data surviving an app restart. Each test uses a temp
 ## Sources
 
 CS50 Python and CS50 SQL (Harvard), Pro Git, MDN HTTP overview, the FastAPI tutorial and the
-pytest docs. The ticket domain, rules, layering and tests were written for this project,
-with help from Claude Code.
+pytest docs. The ticket domain, rules, layering and tests were written for this project.
